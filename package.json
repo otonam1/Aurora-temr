@@ -1,0 +1,10 @@
+{
+  "name": "aurora-term",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "vendor": "node -e \"const f=require('fs');f.mkdirSync('ui/vendor',{recursive:true});for(const p of ['xterm/lib/xterm.js','xterm/css/xterm.css','addon-fit/lib/addon-fit.js'])f.copyFileSync('node_modules/@xterm/'+p,'ui/vendor/'+p.split('/').pop())\""
+  },
+  "dependencies": { "@xterm/xterm": "5.5.0", "@xterm/addon-fit": "0.10.0" },
+  "devDependencies": { "@tauri-apps/cli": "^2" }
+}

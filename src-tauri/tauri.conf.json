@@ -1,0 +1,15 @@
+{
+  "productName": "Aurora",
+  "version": "0.1.0",
+  "identifier": "dev.aurora.terminal",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{
+      "title": "Aurora", "width": 980, "height": 620, "minWidth": 480, "minHeight": 300,
+      "decorations": false, "transparent": true, "center": true,
+      "windowEffects": { "effects": ["mica"] }
+    }]
+  },
+  "bundle": { "active": true, "targets": ["nsis"], "icon": ["icons/icon.ico"] }
+}

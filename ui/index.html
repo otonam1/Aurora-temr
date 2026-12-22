@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Aurora</title>
+<link rel="stylesheet" href="vendor/xterm.css">
+<style>
+:root{--bg:13 16 32;--fg:#e4e7ff;--a:#7cf5d0;--b:#a78bfa}
+*{margin:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:transparent}
+body{display:flex;flex-direction:column;color:var(--fg);background:rgb(var(--bg)/.86);font:13px "Segoe UI Variable Text","Segoe UI",sans-serif;user-select:none}
+/* Северное сияние: единственное украшение, живёт под шапкой */
+body::before{content:"";position:fixed;inset:-80px 0 auto;height:190px;pointer-events:none;filter:blur(45px);opacity:.3;
+ background:radial-gradient(45% 60% at 22% 55%,var(--a),transparent),radial-gradient(40% 65% at 68% 45%,var(--b),transparent)}
+header{display:flex;align-items:center;gap:6px;height:46px;padding-left:10px;position:relative}
+#tabs{display:flex;gap:4px;min-width:0}
+.tab{display:flex;align-items:center;gap:8px;min-width:0;width:170px;height:30px;padding:0 6px 0 14px;border-radius:15px;cursor:pointer;opacity:.6}
+.tab span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tab.on{opacity:1;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff1c}
+button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;height:28px;min-width:28px;border-radius:14px}
+button:hover{background:#ffffff1f}
+button:focus-visible{outline:2px solid var(--a)}
+#drag{flex:1;align-self:stretch}
+.win{height:46px;width:44px;border-radius:0}
+#close:hover{background:#e5484d}
+main{flex:1;position:relative;min-height:0}
+.pane{position:absolute;inset:6px 6px 10px 16px;visibility:hidden}
+.pane.on{visibility:visible}
+.xterm .xterm-viewport{background:transparent!important}
+</style>
+</head>
+<body>
+<header>
+  <div id="tabs"></div>
+  <button id="new" title="Новая вкладка (Ctrl+Shift+T)">+</button>
+  <div id="drag" data-tauri-drag-region></div>
+  <button id="theme" title="Сменить тему (Ctrl+Shift+P)">◐</button>
+  <button class="win" id="min" title="Свернуть">−</button>
+  <button class="win" id="max" title="Развернуть">□</button>
+  <button class="win" id="close" title="Закрыть">✕</button>
+</header>
+<main></main>
+<script src="vendor/xterm.js"></script>
+<script src="vendor/addon-fit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
